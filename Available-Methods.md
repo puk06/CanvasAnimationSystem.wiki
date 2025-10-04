@@ -76,6 +76,7 @@
 | **`RemoveDefine(Element)`** | 登録された定義情報を削除します。 |
 | **`ResetTransform(Element, TransformType[])`** | 定義情報をもとにTransformを復元します。 |
 | **`ResetColor(Element)`** | 定義された色を復元します。 |
+| **`IsRegisteredInDefineDatabase(Element)`** | Elementが定義データベース上に存在するかどうかを取得することが出来ます。|
 
 ---
 
