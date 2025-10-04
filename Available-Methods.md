@@ -1,97 +1,109 @@
-# 使えるアニメーション遷移の種類
+# Canvas Animation System - Available Methods
 
-## TransitionType
+---
 
-- `Linear`: 一定の速度で変化します。
-- `EaseIn`: 最初はゆっくり始まり、終わりに向かって加速します。
-- `EaseOut`: 最初は速く始まり、終わりに向かって減速します。
-- `EaseInOut`: 最初はゆっくり始まり、中間で加速し、終わりに向かって減速します。
+## アニメーション遷移タイプ
 
-# 使える関数一覧
+| 種類 | 説明 |
+|------|------|
+| **Linear** | 一定の速度で変化します。 |
+| **EaseIn** | 最初はゆっくり、終わりに向かって加速します。 |
+| **EaseOut** | 最初は速く、終わりに向かって減速します。 |
+| **EaseInOut** | 最初はゆっくり始まり、中間で加速し、終わりに向かって減速します。 |
 
-> [!WARNING]
-> 色が関係するものは、Text、Button、Image、RawImage、TMP_Textのみ対応しています。<br>Alpha値を扱うのも含まれます。
+---
 
-## 表示 / 非表示
+## 注意事項
 
-### `Show(Element)`
-> Alpha値を使用して表示します。
+> **色が関係するアニメーション**は以下のコンポーネントのみ対応しています。  
+> `Text`, `Button`, `Image`, `RawImage`, `TMP_Text`  
+> （Alpha値の操作も含まれます）
 
-### `Hide(Element)`
-> Alpha値を使用して非表示にします。
+---
 
-### `Fade(Element, Duration, After, FadeType, TransitionType)`
-> FadeType.Inの場合は段々と表示、FadeType.Outだと非表示になります。
+## 表示・非表示アニメーション
 
+| 関数 | 説明 |
+|------|------|
+| **`Show(Element)`** | Alpha値を上げて徐々に表示します。 |
+| **`Hide(Element)`** | Alpha値を下げて徐々に非表示にします。 |
+| **`Fade(Element, Duration, After, FadeType, TransitionType)`** | `FadeType.In` でフェードイン、`FadeType.Out` でフェードアウトします。 |
 
-## 移動
+---
 
-### `Move(Element, Duration, After, Pixels, MoveDirection, TransitionType)`
-> 渡された`MoveDirection`と逆の方向にピクセル分ずらした状態から、元の場所まで戻ります。
+## 移動アニメーション
 
-### `MoveTo(Element, Duration, After, Pixels, MoveDirection, TransitionType)`
-> 元の場所から渡された`MoveDirection`の方向に、渡されたピクセル分移動します。
+| 関数 | 説明 |
+|------|------|
+| **`Move(Element, Duration, After, Pixels, MoveDirection, TransitionType)`** | 渡された方向の逆方向にずらした状態から元の場所に戻ります。 |
+| **`MoveTo(Element, Duration, After, Pixels, MoveDirection, TransitionType)`** | 元の場所から指定方向にピクセル分移動します。 |
+| **`MoveLocation(Element, Duration, After, AnimationDirection, TargetPosition, TransitionType)`** | `To`: 元の場所 → TargetPosition<br>`From`: TargetPosition → 元の場所 |
+| **`MoveFromTo(Element, Duration, After, StartPosition, TargetPosition, TransitionType)`** | StartPosition → TargetPosition に移動します。 |
 
-### `MoveLocation(Element, Duration, After, AnimationDirection, TargetPosition, TransitionType)`
-> `AnimationDirection.To` の場合は、元の場所から渡された場所まで移動します。<br>`AnimationDirection.From` の場合は、渡された場所から元の場所まで移動します。
+---
 
-### `MoveFromTo(Element, Duration, After, StartPosition, TargetPosition, TransitionType)`
-> `StartPosition`から`TargetPosition`の場所まで移動します。
+## 回転アニメーション
 
-## 回転
+| 関数 | 説明 |
+|------|------|
+| **`Rotate(Element, Duration, After, AnimationDirection, TargetRotation, TransitionType)`** | `To`: 元のRotation → TargetRotation<br>`From`: TargetRotation → 元のRotation |
+| **`RotateFromTo(Element, Duration, After, StartRotation, TargetRotation, TransitionType)`** | StartRotation → TargetRotation に回転します。 |
+| **`Flip(Element, Duration, After, RotationAxis, TransitionType)`** | 指定された軸で180度回転します。 |
 
-### `Rotate(Element, Duration, After, AnimationDirection, TargetRotation, TransitionType)`
-> `AnimationDirection.To` の場合は、元のRotationから渡されたRotationまで回転します。<br>`AnimationDirection.From` の場合は、渡されたRotationから元のRotationまで回転します。
+---
 
-### `RotateFromTo(Element, Duration, After, StartRotation, TargetRotation, TransitionType)`
-> `StartRotation`から`TargetRotation`まで回転します。
+## スケールアニメーション
 
-### `Flip(Element, Duration, After, RotationAxis, TransitionType)`
-> `RotationAxis`で指定された軸で180度回転します。
+| 関数 | 説明 |
+|------|------|
+| **`Scale(Element, Duration, After, AnimationDirection, TargetScale, TransitionType)`** | `To`: 元のスケール → TargetScale<br>`From`: TargetScale → 元のスケール |
+| **`ScaleFromTo(Element, Duration, After, StartScale, TargetScale, TransitionType)`** | StartScale → TargetScale に変化します。 |
 
-## スケール
+---
 
-### `Scale(Element, Duration, After, AnimationDirection, TargetScale, TransitionType)`
-> `AnimationDirection.To` の場合は、元のスケールから渡されたスケールまで変化します。<br>`AnimationDirection.From` の場合は、渡されたスケールから元のスケールまで変化します。
+## 保存・定義関連
 
-### `ScaleFromTo(Element, Duration, After, StartScale, TargetScale, TransitionType)`
-> `StartScale`から`TargetScale`まで変化します。
+> **アニメーション後の位置が次の開始位置になる仕様**のため、  
+> 再生中にもう一度再生すると位置がずれることがあります。  
+> 以下の関数で位置や色を保存・定義することで防止できます。
 
-## 保存 / 定義
+| 関数 | 説明 |
+|------|------|
+| **`SaveTransform(Element, TransformType[])`** | 指定TransformTypeの現在値を取得・保存します。 |
+| **`SaveColor(Element)`** | 現在の色を保存します。 |
+| **`DefineTransform(Element, Transform, TransformType)`** | 指定Transformを定義情報として登録します。 |
+| **`DefineColor(Element, Color)`** | 指定Colorを定義情報として登録します。 |
+| **`RemoveDefine(Element)`** | 登録された定義情報を削除します。 |
+| **`ResetTransform(Element, TransformType[])`** | 定義情報をもとにTransformを復元します。 |
+| **`ResetColor(Element)`** | 定義された色を復元します。 |
 
-指定されたオブジェクトの開始位置を事前に保存、もしくは定義することが出来ます。
-
-> [!NOTE]
-> このCanvas Animation Systemは、After後のUIの位置を開始位置として計算します。<br>なので、アニメーション再生中にもう一度再生した場合、位置がおかしくなってしまうという特徴があり、これを対処するための関数の集まりです。
-
-### `SaveTransForm(Element, TransformType[])`
-> Elementの中の渡されたTransformの種類を取得 + 保存します。
-
-### `SaveColor(Element)`
-> 渡されたElementの色を取得 + 保存します。
-
-### `DefineTransform(Element, Transform, TransformType)`
-> 渡されたTransformを、ElementのTransformTypeの種類として捉え、定義します。
-
-### `DefineColor(Element, Color)`
-> 渡されたColorを、ElementのColorとして定義します。
-
-### `RemoveDefine(Element)`
-> Elementに紐づけられている定義情報を削除します。
-
-### `ResetTransform(Element, TransformType[])`
-> Elementの渡されたTransformTypeの種類を定義情報より復元します。復元するTransformの種類を決めることが出来ます。
-
-### `ResetColor(Element)`
-> Elementの色を定義情報より復元します。定義になければ無視されます。
+---
 
 ## システム管理
 
-### `Cancel(Element)`
-> 渡されたElementに関するタスク全てをキャンセルします。
+| 関数 | 説明 |
+|------|------|
+| **`Cancel(Element)`** | 指定Elementのアニメーションをすべてキャンセルします。 |
+| **`CancelAll()`** | 全アニメーションを即座に停止します。<br>他のスクリプトにも影響します。 |
+| **`Exit()`** | コンポーネントを即座に無効化します。<br>他のスクリプトにも影響します。 |
 
-### `CancelAll()`
-> 全てのタスクをキャンセルします。<br>**他のスクリプトが使っていても即座に無効化されるため、よほどのことがない限り使わないでください。**
+---
 
-### `Exit()`
-> コンポーネントを即座に無効化します。<br>**他のスクリプトが使っていても即座に無効化されるため、よほどのことがない限り使わないでください。**
+## 推奨の使い分け例
+
+| 目的 | 推奨関数 |
+|------|-----------|
+| フェードイン・アウト | `Fade()` |
+| 一方向の移動 | `MoveTo()` |
+| 元に戻る移動 | `Move()` |
+| スライドイン演出 | `MoveLocation()` |
+| 拡大・縮小 | `Scale()` |
+| 回転演出 | `Rotate()` または `Flip()` |
+
+---
+
+## 補足
+
+- **After** はアニメーション後に実行するコールバックです。  
+- **Duration** はアニメーションの再生時間（秒）です。  
+- **TransitionType** により動きの滑らかさを制御できます。
