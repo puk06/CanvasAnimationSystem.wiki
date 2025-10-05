@@ -21,6 +21,14 @@
 
 ---
 
+## 補足
+
+> `Vector3`、`Color`を渡す場面で、元の場所から変えたくない場合は、そこの値を`float.PositiveInfinity`にすることで変更しないように出来ます。
+> このプロジェクトでは、intだと`-1`、floatだと`float.possibleInfinity`が無効な値として表現されます。
+> Colorの場合は`ColorUtils.GetInvalidColor()`、Vector3の場合は`Vector3.positiveInfinity`で無効な値を得ることが出来ます。
+
+---
+
 ## 表示・非表示アニメーション
 
 | 関数 | 説明 |
@@ -91,6 +99,12 @@
 | **`ExitImmediate()`** | このコンポーネントを即座に無効化します。<br>他のスクリプトやアニメーションの動作にも影響する可能性があります。 |
 
 ---
+
+## 便利関数など
+
+| 関数 | 説明 |
+|------|------|
+| **`ColorUtils.ClampColor(r, g, b, a)`** | 0-255の値からColorを生成することが可能です。<br>`float.possibleInfinity`を使うことで変更しない値を作ることが可能です。 |
 
 ## 推奨の使い分け例
 
