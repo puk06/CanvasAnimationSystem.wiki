@@ -124,3 +124,60 @@
 - **After** はアニメーションを再生するまで時間（秒）です。  
 - **Duration** はアニメーションの再生時間（秒）です。  
 - **TransitionType** により動きの滑らかさを制御できます。
+
+## サンプルコード
+
+```CSharp
+using net.puk06.CanvasAnimation;
+using net.puk06.CanvasAnimation.Models;
+using net.puk06.CanvasAnimation.Utils;
+using UdonSharp;
+using UnityEngine;
+using UnityEngine.UI;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+public class CanvasAnimationTest : UdonSharpBehaviour
+{
+    [SerializeField]
+    private CanvasAnimationSystem canvasAnimationsystem;
+
+    [SerializeField]
+    private Text text;
+
+    [SerializeField]
+    private Text textForPosition;
+
+    [SerializeField]
+    private Text text2;
+
+    [SerializeField]
+    private RawImage rawImage;
+
+    void Start()
+    {
+        if (!canvasAnimationsystem.Initialized) canvasAnimationsystem.Initialize();
+        PlayAnimation();
+    }
+
+    private void PlayAnimation()
+    {
+        var targetTextLocation = RectTransformUtils.GetPosition(textForPosition);
+
+        canvasAnimationsystem
+            .Hide(rawImage) // 非表示
+            .Hide(text) // 非表示
+            .Hide(text2) // 非表示
+            .Fade(rawImage, 1.2f, 0f, FadeType.In, TransitionType.EaseOut) // 棒を1.2秒かけてEaseOutで表示
+            .Move(rawImage, 2f, 0f, 800, MoveDirection.Right, TransitionType.EaseInOut) // 棒を2秒かけてEaseInOutで左から表示
+            .Move(text, 1.5f, 2.3f, 100, MoveDirection.Right, TransitionType.EaseInOut) // テキストを2.3秒後に1.5秒かけてEaseInOutで左から表示
+            .Fade(text, 1.2f, 2.5f, FadeType.In, TransitionType.EaseOut) // テキストを2.5秒後に1.2秒かけてEaseInOutで左から表示
+            .MovePosition(text, 1.2f, 5f, AnimationDirection.To, targetTextLocation, TransitionType.EaseOut) // テキストを5秒後に1.2秒かけてEaseOutで渡された場所まで移動
+            .Scale(text, 1.2f, 5f, AnimationDirection.To, new Vector3(0.8f, 0.8f, 0.8f), TransitionType.EaseOut) // テキストを5秒後に1.2秒かけてEaseOutで渡されたスケールに縮小
+            .Fade(text2, 1f, 6.1f, FadeType.In, TransitionType.EaseOut) // 6.1秒後に1秒かけてテキスト2をEaseOutで表示
+            .Fade(text, 0.3f, 10f, FadeType.Out, TransitionType.EaseIn) // 8.5秒後に2秒かけてテキストをEaseOutで非表示
+            .Fade(text2, 0.3f, 10f, FadeType.Out, TransitionType.EaseIn) // 8.5秒後に2秒かけてテキスト2をEaseOutで非表示
+            .Fade(rawImage, 0.3f, 10f, FadeType.Out, TransitionType.EaseIn) // 8.5秒後に2秒かけて棒をEaseOutで非表示
+            .MoveTo(new Component[] { rawImage, text, text2 }, 1f, 10f, 1000, MoveDirection.Up, TransitionType.EaseIn); // 8.5秒後に2秒かけて棒をEaseOutで非表示
+    }
+}
+```
