@@ -23,7 +23,7 @@
 
 ## 補足
 
-> `Vector3`、`Color`を渡す場面で、元の場所から変えたくない場合は、そこの値を`float.PositiveInfinity`にすることで変更しないように出来ます。
+> `Vector3`、`Color`を渡す場面で、元の値から変えたくない部分は、そこの値を`float.PositiveInfinity`にすることで変更しないように出来ます。
 > このプロジェクトでは、intだと`-1`、floatだと`float.possibleInfinity`が無効な値として表現されます。
 > Colorの場合は`ColorUtils.GetInvalidColor()`、Vector3の場合は`Vector3.positiveInfinity`で無効な値を得ることが出来ます。
 
