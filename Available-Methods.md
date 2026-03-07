@@ -43,9 +43,9 @@
 
 | 関数 | 説明 |
 |------|------|
-| **`Move(Element, Duration, After, Pixels, MoveDirection, TransitionType)`** | 渡された方向の逆方向にずらした状態から元の場所に戻ります。 |
-| **`MoveTo(Element, Duration, After, Pixels, MoveDirection, TransitionType)`** | 元の場所から指定方向にピクセル分移動します。 |
-| **`MoveLocation(Element, Duration, After, AnimationDirection, TargetPosition, TransitionType)`** | `To`: 元の場所 → TargetPosition<br>`From`: TargetPosition → 元の場所 |
+| **`Move(Element, Duration, After, Pixels, MoveDirection, TransitionType, UseDefinedPosition = true)`** | 渡された方向の逆方向にずらした状態から元の場所に戻ります。 |
+| **`MoveTo(Element, Duration, After, Pixels, MoveDirection, TransitionType, UseDefinedPosition = true)`** | 元の場所から指定方向にピクセル分移動します。 |
+| **`MoveLocation(Element, Duration, After, AnimationDirection, TargetPosition, TransitionType, UseDefinedPosition = true)`** | `To`: 元の場所 → TargetPosition<br>`From`: TargetPosition → 元の場所 |
 | **`MoveFromTo(Element, Duration, After, StartPosition, TargetPosition, TransitionType)`** | StartPosition → TargetPosition に移動します。 |
 
 ---
