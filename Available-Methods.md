@@ -54,9 +54,9 @@
 
 | 関数 | 説明 |
 |------|------|
-| **`Rotate(Element, Duration, After, AnimationDirection, TargetRotation, TransitionType)`** | `To`: 元のRotation → TargetRotation<br>`From`: TargetRotation → 元のRotation |
+| **`Rotate(Element, Duration, After, AnimationDirection, TargetRotation, TransitionType, UseDefinedRotation = true)`** | `To`: 元のRotation → TargetRotation<br>`From`: TargetRotation → 元のRotation |
 | **`RotateFromTo(Element, Duration, After, StartRotation, TargetRotation, TransitionType)`** | StartRotation → TargetRotation に回転します。 |
-| **`Flip(Element, Duration, After, RotationAxis, TransitionType)`** | 指定された軸で180度回転します。 |
+| **`Flip(Element, Duration, After, RotationAxis, TransitionType, UseDefinedPosition = true)`** | 指定された軸で180度回転します。 |
 
 ---
 
@@ -64,7 +64,7 @@
 
 | 関数 | 説明 |
 |------|------|
-| **`Scale(Element, Duration, After, AnimationDirection, TargetScale, TransitionType)`** | `To`: 元のスケール → TargetScale<br>`From`: TargetScale → 元のスケール |
+| **`Scale(Element, Duration, After, AnimationDirection, TargetScale, TransitionType, UseDefinedScale = true)`** | `To`: 元のスケール → TargetScale<br>`From`: TargetScale → 元のスケール |
 | **`ScaleFromTo(Element, Duration, After, StartScale, TargetScale, TransitionType)`** | StartScale → TargetScale に変化します。 |
 
 ---
