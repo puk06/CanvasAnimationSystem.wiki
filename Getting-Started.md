@@ -4,7 +4,7 @@
 最新バージョンは以下から入手できます。
 
 - **[GitHub リリースページ](https://github.com/puk06/CanvasAnimationSystem/releases)**
-- **[VPM パッケージレジストリ](https://vpm.pukosrv.net/addRepo)**
+- **[VPM パッケージリポジトリ](https://vpm.pukosrv.net/addRepo)**
 
 ---
 
